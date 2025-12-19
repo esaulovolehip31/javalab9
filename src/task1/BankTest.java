@@ -42,7 +42,7 @@ public class BankTest {
             System.err.println("Не всі транзакції встигли виконатися!");
         }
 
-        // 4. Підрахунок фінальної суми
+        // Підрахунок фінальної суми
         long finalSum = bank.getTotalBalance(accounts);
         System.out.println("Фінальна сума грошей в банку:  " + finalSum);
 

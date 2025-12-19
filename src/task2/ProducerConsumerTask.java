@@ -6,7 +6,7 @@ public class ProducerConsumerTask {
         RingBuffer buffer1 = new RingBuffer(10);
         RingBuffer buffer2 = new RingBuffer(10);
 
-        // 1) П'ять потоків генерують рядки в перший буфер
+        // 1. П'ять потоків генерують рядки в перший буфер
         for (int i = 1; i <= 5; i++) {
             final int threadNum = i;
             Thread producer = new Thread(() -> {
@@ -26,7 +26,7 @@ public class ProducerConsumerTask {
             producer.start();
         }
 
-        // 2) Два потоки перекладають з буфера 1 в буфер 2
+        // 2. Два потоки перекладають з буфера 1 в буфер 2
         for (int i = 1; i <= 2; i++) {
             final int threadNum = i;
             Thread mediator = new Thread(() -> {
@@ -46,7 +46,7 @@ public class ProducerConsumerTask {
             mediator.start();
         }
 
-        // 3) Основний потік вичитує 100 повідомлень з другого буфера
+        // 3. Основний потік вичитує 100 повідомлень з другого буфера
         System.out.println("Main thread started reading...");
         for (int i = 0; i < 100; i++) {
             try {

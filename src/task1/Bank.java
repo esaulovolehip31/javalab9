@@ -14,7 +14,7 @@ public class Bank {
 
         synchronized (firstLock) {
             synchronized (secondLock) {
-                // Перевірка: чи достатньо коштів
+                // Перевірка чи достатньо коштів
                 if (from.getBalance() >= amount) {
                     from.withdraw(amount);
                     to.deposit(amount);
